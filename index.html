@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eelih.fi</title>
+  <style>
+    /* Catppuccin Mocha
+       base:     #1e1e2e   mantle:  #181825   crust:    #11111b
+       surface0: #313244   surface1:#45475a   surface2: #585b70
+       overlay0: #6c7086   overlay1:#7f849c   overlay2: #9399b2
+       subtext0: #a6adc8   subtext1:#bac2de   text:     #cdd6f4
+       lavender: #b4befe   blue:    #89b4fa   sapphire: #74c7ec
+       sky:      #89dceb   teal:    #94e2d5   green:    #a6e3a1
+       yellow:   #f9e2af   peach:   #fab387   maroon:   #eba0ac
+       red:      #f38ba8   mauve:   #cba6f7   pink:     #f5c2e7
+    */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #11111b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+      padding: 1rem;
+    }
+
+    .terminal {
+      width: min(620px, 90vw);
+      background-color: #1e1e2e;
+      border-radius: 8px;
+      box-shadow:
+        0 0 0 1px #313244,
+        0 24px 64px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      background-color: #181825;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #313244;
+      user-select: none;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red    { background-color: #f38ba8; }
+    .dot-yellow { background-color: #f9e2af; }
+    .dot-green  { background-color: #a6e3a1; }
+
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      color: #6c7086;
+      font-size: clamp(0.65rem, 2vw, 0.75rem);
+      letter-spacing: 0.03em;
+    }
+
+    .terminal-body {
+      padding: clamp(1rem, 4vw, 1.75rem);
+      font-size: clamp(0.8rem, 2.5vw, 0.93rem);
+      line-height: 1.75;
+    }
+
+    .spacer {
+      display: block;
+      height: 0.5em;
+    }
+
+    .cmd {
+      display: block;
+    }
+
+    .prompt {
+      color: #cba6f7;  /* mauve */
+    }
+
+    .cmd-text {
+      color: #a6e3a1;  /* green */
+    }
+
+    .out {
+      display: block;
+      color: #cdd6f4;  /* text */
+    }
+
+    .ls-output {
+      display: table;
+      border-spacing: 0;
+    }
+
+    .ls-row {
+      display: table-row;
+    }
+
+    .ls-name {
+      display: table-cell;
+      color: #89dceb;          /* sky — typical symlink color */
+      padding-right: 0.5em;
+      white-space: nowrap;
+    }
+
+    .ls-arrow {
+      display: table-cell;
+      color: #6c7086;          /* overlay0 — dim */
+      padding-right: 0.5em;
+      white-space: nowrap;
+    }
+
+    .ls-target {
+      display: table-cell;
+      color: #89b4fa;          /* blue */
+      word-break: break-all;
+    }
+
+    .ls-target a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .ls-target a:hover,
+    .ls-target a:focus {
+      color: #fab387;          /* peach */
+      outline: none;
+    }
+
+    .cursor-line {
+      display: flex;
+      align-items: baseline;
+      margin-top: 0.1em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.05em;
+      background-color: #cdd6f4;
+      margin-left: 0.25em;
+      vertical-align: text-bottom;
+      animation: blink 1.1s step-start infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" role="main">
+    <div class="terminal-bar">
+      <div class="dots">
+        <div class="dot dot-red"    title="close"></div>
+        <div class="dot dot-yellow" title="minimize"></div>
+        <div class="dot dot-green"  title="maximize"></div>
+      </div>
+      <div class="terminal-title">eeli@eelih.fi ~ %</div>
+    </div>
+
+    <div class="terminal-body" aria-label="Terminal output">
+
+      <span class="cmd"><span class="prompt">$</span> <span class="cmd-text">whoami</span></span>
+      <span class="out">eeli hernesniemi</span>
+
+      <span class="spacer"></span>
+
+      <span class="cmd"><span class="prompt">$</span> <span class="cmd-text">cat about.txt</span></span>
+      <span class="out">MSc in software engineering. Spends time in the terminal and the darkroom. Enjoys quiet landscapes and busy workspaces. Knows a thing or two about measuring light and color.</span>
+
+      <span class="spacer"></span>
+
+      <span class="cmd"><span class="prompt">$</span> <span class="cmd-text">ls -la links/</span></span>
+      <div class="ls-output" role="list" aria-label="Links">
+        <div class="ls-row" role="listitem">
+          <span class="ls-name">github</span>
+          <span class="ls-arrow">-&gt;</span>
+          <span class="ls-target"><a href="https://github.com/eltsu7" target="_blank" rel="noopener noreferrer">https://github.com/eltsu7</a></span>
+        </div>
+        <div class="ls-row" role="listitem">
+          <span class="ls-name">linkedin</span>
+          <span class="ls-arrow">-&gt;</span>
+          <span class="ls-target"><a href="https://www.linkedin.com/in/eelihernesniemi/" target="_blank" rel="noopener noreferrer">https://linkedin.com/in/eelihernesniemi</a></span>
+        </div>
+        <div class="ls-row" role="listitem">
+          <span class="ls-name">photos</span>
+          <span class="ls-arrow">-&gt;</span>
+          <span class="ls-target"><a href="https://eeli.kuvat.fi/kuvat/" target="_blank" rel="noopener noreferrer">https://eeli.kuvat.fi/kuvat/</a></span>
+        </div>
+      </div>
+
+      <span class="spacer"></span>
+
+      <div class="cursor-line">
+        <span class="prompt">$</span><span class="cursor" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
