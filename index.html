@@ -63,9 +63,32 @@
       border-radius: 50%;
     }
 
-    .dot-red    { background-color: #f38ba8; }
+    .dot-red    { background-color: #f38ba8; cursor: pointer; }
     .dot-yellow { background-color: #f9e2af; }
     .dot-green  { background-color: #a6e3a1; }
+
+    #close-toggle { display: none; }
+
+    #close-toggle:checked ~ .terminal { display: none; }
+    #close-toggle:checked ~ .closed-msg { display: flex; }
+
+    .closed-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+      color: #6c7086;
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+    }
+
+    .closed-msg .reopen {
+      cursor: pointer;
+    }
+
+    .closed-msg .reopen:hover .cmd-text {
+      color: #fab387;
+    }
 
     .terminal-title {
       flex: 1;
@@ -171,10 +194,12 @@
   </style>
 </head>
 <body>
+  <input type="checkbox" id="close-toggle">
+
   <div class="terminal" role="main">
     <div class="terminal-bar">
       <div class="dots">
-        <div class="dot dot-red"    title="close"></div>
+        <label for="close-toggle" class="dot dot-red" title="Close?" role="button" aria-label="Close terminal"></label>
         <div class="dot dot-yellow" title="minimize"></div>
         <div class="dot dot-green"  title="maximize"></div>
       </div>
@@ -219,6 +244,11 @@
       </div>
 
     </div>
+  </div>
+
+  <div class="closed-msg">
+    <span>Oh, okay :(</span>
+    <label for="close-toggle" class="reopen" role="button" aria-label="Reopen terminal"><span class="prompt">$</span> <span class="cmd-text">/usr/bin/bash</span><span class="cursor" aria-hidden="true"></span></label>
   </div>
 </body>
 </html>
